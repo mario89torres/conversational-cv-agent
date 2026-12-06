@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "nota": "Public career profile for Mario Alberto Torres Cruz. Phone and email omitted intentionally for privacy.",
+  "nombre": "Mario Alberto Torres Cruz",
+  "titulo_profesional": "AI Systems Engineer & Agentic Workflow Architect | LLM Orchestration, Enterprise RAG & Production ML",
+  "resumen": "AI Systems Engineer and Agentic Workflow Architect with 12+ years in software/systems engineering and 6+ years building production LLM orchestration, enterprise RAG, and real-time quantitative ML platforms. Designed multi-agent governance harnesses coordinating 14+ parallel Git worktrees, deterministic CI/CD hooks, and a 47.5M+ row (22.8 GB) real-time analytical pipeline. Published technical author on Amazon KDP (Vol. I & Vol. II) and former Scrum Master coordinating 5 international R&D teams across Japan and Mexico.",
+  "contacto_publico": {
+    "linkedin": "https://linkedin.com/in/mario-torres-toiram",
+    "github": "https://github.com/mario89torres",
+    "sitio_web": "https://github.com/mario89torres"
+  },
+  "experiencia": [
+    {
+      "organizacion": "Innova Schools (Campus Ojo de Agua)",
+      "puesto": "Lead Full-Stack & AI Systems Engineer",
+      "periodo": "2025 - Present",
+      "descripcion": "Architected production AI knowledge bases, enterprise RAG pipelines, and real-time web systems.",
+      "logros": [
+        "Engineered the institutional RAG knowledge base by restructuring 43 policy manuals into semantic-chunked Markdown optimized for embeddings and grounded retrieval.",
+        "Architected and launched a real-time event registration portal (Firebase Realtime Database + Firebase Hosting) serving 800+ participants and reducing manual administrative overhead by ~80%.",
+        "Built a containerized XML/document automation microservice in Python and Docker deployed on Render.",
+        "Audited Supabase Row Level Security (RLS) policies and React concurrency hooks to eliminate race conditions in production."
+      ],
+      "tecnologias": ["React", "TypeScript", "JavaScript", "Firebase Realtime Database", "Firebase Hosting", "Python", "Docker", "Render", "PostgreSQL", "Supabase"]
+    },
+    {
+      "organizacion": "Shadowline / Momio Justo",
+      "puesto": "Founder & Principal AI Systems Architect",
+      "periodo": "2023 - Present",
+      "descripcion": "Independent real-time analytical platform, multi-agent governance harness, and quantitative evaluation suite.",
+      "logros": [
+        "Built a high-frequency real-time analytical data pipeline persisting 47.5M+ rows across 22.8 GB of SQLite/WAL time-series storage with 85K+ operational controls and 127.8K+ historical snapshots.",
+        "Designed an autonomous multi-agent governance harness using AGENTS.md, PreToolUse/PostToolUse Node.js guardrails, and 14+ isolated Git worktrees.",
+        "Implemented walk-forward probability calibration, Shannon devigging, CUSUM statistical drift alarms, and Monte Carlo concurrency ruin simulations."
+      ],
+      "tecnologias": ["Node.js", "TypeScript", "Python", "SQLite WAL", "Playwright", "FastAPI", "LLM Agents", "MCP", "Walk-Forward Validation", "CUSUM"]
+    },
+    {
+      "organizacion": "Circle Armored (Armored Alliance)",
+      "puesto": "AI Engineer",
+      "periodo": "2021 - 2022",
+      "descripcion": "Security intelligence applications, anomaly detection models, and semantic RAG search pipelines.",
+      "logros": [
+        "Shipped a mobile security intelligence application integrating GMM and RNN/LSTM models for real-time anomaly detection over continuous sensor streams.",
+        "Designed RAG and semantic retrieval pipelines integrating PyTorch embeddings with Chroma DB.",
+        "Built the Node.js REST backend and automated unit/integration test suites in CI/CD pipelines."
+      ],
+      "tecnologias": ["PyTorch", "GMM", "RNN/LSTM", "RAG", "Chroma DB", "Node.js", "Pytest", "Jest", "CI/CD"]
+    },
+    {
+      "organizacion": "Mirai Innovation Lab",
+      "puesto": "Assistant Researcher — AI & Robotics | Scrum Master (5 R&D Teams)",
+      "periodo": "2020 - 2022",
+      "descripcion": "Autonomous intelligent agents, AI red teaming, and cross-border agile leadership between Japan and Mexico.",
+      "logros": [
+        "Developed autonomous intelligent agent architectures for decision-making in complex robotics environments.",
+        "Led AI red teaming evaluations on deep neural networks to audit robustness, safety boundaries, and model bias.",
+        "Coordinated 5 parallel R&D teams across Japan and Mexico, cutting blockers by 80% with 100% on-time sprint delivery."
+      ],
+      "tecnologias": ["AI Agents", "Deep Neural Networks", "AI Red Teaming", "Scrum", "Agile"]
+    },
+    {
+      "organizacion": "ST Móvil",
+      "puesto": "Founder & Lead Systems Architect",
+      "periodo": "2014 - 2023",
+      "descripcion": "Founded and scaled an IoT telemetry and automated computer vision security company.",
+      "logros": [
+        "Led 12 engineers across 15+ real-time monitoring and automated telemetry deployments.",
+        "Designed full-stack IoT cloud architectures with real-time dashboards, REST APIs, AWS, and PostgreSQL.",
+        "Deployed computer vision and ML anomaly-detection pipelines across 3 municipalities."
+      ],
+      "tecnologias": ["IoT", "AWS", "PostgreSQL", "REST APIs", "Computer Vision", "Machine Learning"]
+    }
+  ],
+  "proyectos": [
+    {
+      "nombre": "AI Governance Harness & Quant Eval Toolkit",
+      "descripcion": "Multi-agent governance blueprint (AGENTS.md + PreToolUse/PostToolUse hooks) and quantitative drift/ruin evaluation toolkit.",
+      "rol": "Public Flagship Repository",
+      "tecnologias": ["Node.js", "Python", "Claude Code Hooks", "Git Worktrees", "CUSUM", "Monte Carlo"]
+    },
+    {
+      "nombre": "Enterprise Financial RAG Agent",
+      "descripcion": "Hybrid Dense+BM25+RRF agentic RAG microservice with Reciprocal Rank Fusion, deterministic financial calculator tools, and citation-grounded abstention.",
+      "rol": "Public Flagship Repository",
+      "tecnologias": ["Python", "LangGraph", "FastAPI", "ChromaDB", "BM25", "RAGAS"]
+    },
+    {
+      "nombre": "Conversational CV Agent (Open-Responses + A2A)",
+      "descripcion": "Production FastAPI microservice implementing Open-Responses /v1/responses, A2A agent discovery card, SSE streaming, rate limiting, and prompt-injection defenses.",
+      "rol": "Public Flagship Repository",
+      "tecnologias": ["FastAPI", "Open-Responses", "A2A", "SSE", "Pytest", "Docker"]
+    },
+    {
+      "nombre": "Agentic Docs-as-Code Compiler",
+      "descripcion": "Deterministic HTML5/SVG to Playwright Chromium to PyMuPDF publishing pipeline with binary rendered-PDF quality auditing.",
+      "rol": "Public Flagship Repository",
+      "tecnologias": ["Python", "Playwright", "PyMuPDF", "Docs-as-Code", "CI/CD"]
+    },
+    {
+      "nombre": "Aula",
+      "descripcion": "Grounded generative layer over institutional knowledge bases producing structured outputs with schema validation.",
+      "rol": "In Progress",
+      "tecnologias": ["FastAPI", "RAG", "LoRA", "Structured Output", "Schema Validation"]
+    },
+    {
+      "nombre": "Simulacro",
+      "descripcion": "Multimodal synthetic data generation (audio + accelerometer time-series) for rare-event detection research.",
+      "rol": "Research",
+      "tecnologias": ["PyTorch", "Diffusion", "Time-Series Synthesis", "Synthetic Data"]
+    },
+    {
+      "nombre": "GuardiasEscolares PRO",
+      "descripcion": "Offline-first PWA constraint-based scheduler assigning supervision shifts across 32 staff, 12 groups, and 4 daily time slots.",
+      "rol": "Production",
+      "tecnologias": ["JavaScript", "PWA", "Service Worker", "SheetJS", "Google Calendar", "Constraint Scheduling"]
+    }
+  ],
+  "publicaciones": [
+    {
+      "titulo": "La IA Construye, el Humano Decide (Vol. I)",
+      "url": "https://www.amazon.com.mx/dp/B0HDY9NYZ5",
+      "editorial": "Amazon KDP"
+    },
+    {
+      "titulo": "El Partido que No Ves (Vol. II)",
+      "url": "https://www.amazon.com.mx/dp/B0HLJZFYX1",
+      "editorial": "Amazon KDP"
+    }
+  ],
+  "habilidades": {
+    "tecnicas": ["LLM Application Design", "Multi-Agent Orchestration", "Prompt Engineering", "Structured Output", "Schema Validation", "Grounded Generation", "Enterprise RAG", "Hybrid Retrieval (Dense + BM25 + RRF)", "RAG Evaluation", "Fine-Tuning", "LoRA", "Tool Calling", "MCP", "LangGraph", "LangChain", "ChromaDB", "pgvector", "React", "TypeScript", "Next.js", "JavaScript", "Node.js", "Express", "FastAPI", "Python", "REST API Design", "PostgreSQL", "SQLite WAL", "MongoDB", "AWS", "Google Cloud", "Firebase", "Firebase Hosting", "Docker", "Gunicorn", "Render", "Supabase", "Linux", "CI/CD", "Jest", "Pytest", "Playwright", "PyMuPDF", "PyTorch", "TensorFlow", "RNN/LSTM", "GMM", "Computer Vision", "Time-Series Modeling", "Walk-Forward Validation"],
+    "blandas": ["Technical Leadership", "Scrum Master", "Agile Delivery", "Remote Collaboration", "Async-First Coordination", "Cross-Cultural Collaboration", "Public Speaking", "Systems Thinking"],
+    "idiomas": ["Spanish - Native", "English - C1 (TOEFL iBT 110/120)", "Japanese - Basic"]
+  },
+  "formacion": [
+    {
+      "institucion": "Universidad La Salle Pachuca",
+      "titulo": "B.S. in Mechatronics Engineering (Cédula Profesional SEP 11416307)",
+      "periodo": "Graduated July 2018"
+    }
+  ]
+}
