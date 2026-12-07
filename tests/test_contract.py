@@ -120,6 +120,8 @@ def test_cv_public_has_no_private_data():
     text = (Path(main.APP_DIR) / "cv.public.json").read_text(encoding="utf-8")
     json.loads(text)  # es JSON válido
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text), "hay un correo en el CV público"
-    phone_like = re.findall(r"\+?\d[\d\s().-]{8,}\d", text)
+    # URLs and DOIs (e.g. 10.1109/ICSGSC50906.2020.9248546) are long digit runs but not phone numbers
+    scrubbed = re.sub(r"https?://\S+|\b10\.\d{4,9}/[^\s\"]+", " ", text)
+    phone_like = re.findall(r"\+?\d[\d\s().-]{8,}\d", scrubbed)
     assert not any(len(re.sub(r"\D", "", candidate)) >= 10 for candidate in phone_like), \
         "hay un teléfono en el CV público"

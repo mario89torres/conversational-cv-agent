@@ -258,9 +258,12 @@
     },
     {
       "titulo": "Challenges of Smart Cities: How Smartphone Apps can Improve the Safety of Women",
-      "autores": "Z. A. Montiel Fernández, M. A. Cruz Torres, J. Hidalgo Morgan, C. I. Peñaloza",
-      "evento": "4th International Conference on Smart Grids and Smart Cities (ICSGS 2020), Osaka, Japan",
-      "año": 2020
+      "autores": "Z. A. Montiel Fernández, M. A. Torres Cruz, J. Hidalgo Morgan, C. I. Peñaloza",
+      "evento": "4th International Conference on Smart Grid and Smart Cities (ICSGSC 2020), Osaka, Japan",
+      "año": 2020,
+      "editorial": "IEEE",
+      "doi": "10.1109/ICSGSC50906.2020.9248546",
+      "url": "https://doi.org/10.1109/ICSGSC50906.2020.9248546"
     }
   ],
   "habilidades": {
