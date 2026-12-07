@@ -149,15 +149,17 @@
     },
     {
       "nombre": "Enterprise Financial RAG Agent",
-      "descripcion": "Hybrid Dense+BM25+RRF agentic RAG microservice with Reciprocal Rank Fusion, deterministic financial calculator tools, and citation-grounded abstention.",
+      "descripcion": "Investor-relations RAG agent over fictional quarterly reports: hybrid retrieval (Chroma dense + BM25, fused with RRF), period filters, an evidence guardrail that abstains when reports do not support the question, and a deterministic calculator tool. A 20-question evaluation runs in CI (15/15 answerable correct and 5/5 correct abstentions in BM25 mode).",
       "rol": "Public Flagship Repository",
       "tecnologias": [
         "Python",
-        "LangGraph",
-        "FastAPI",
         "ChromaDB",
         "BM25",
-        "RAGAS"
+        "Reciprocal Rank Fusion",
+        "sentence-transformers",
+        "Gemini",
+        "Streamlit",
+        "Docker"
       ]
     },
     {

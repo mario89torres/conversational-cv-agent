@@ -47,5 +47,5 @@ docker run -p 8000:8000 -e MOCK_LLM=1 conversational-cv-agent
 
 ## Author
 
-**Mario Alberto Torres Cruz** — AI Systems Engineer & Agentic Workflow Architect
-[LinkedIn](https://linkedin.com/in/mario-torres-toiram) · [GitHub](https://github.com/mario89torres) · Author of [*La IA Construye, el Humano Decide*](https://www.amazon.com.mx/dp/B0HDY9NYZ5)
+**Mario Alberto Torres Cruz** — AI Systems Engineer & AI Agent Orchestrator
+[LinkedIn](https://www.linkedin.com/in/mario-torres-toiram) · [GitHub](https://github.com/mario89torres) · Author of [*La IA Construye, el Humano Decide*](https://www.amazon.com.mx/dp/B0HDY9NYZ5)
