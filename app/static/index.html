@@ -50,10 +50,11 @@
     <h1>Ask about Mario Alberto Torres Cruz</h1>
     <p>AI Systems Engineer · AI Agent Orchestrator — LLM applications, agentic RAG, real-time data, MLOps</p>
     <div class="links">
-      <a href="https://www.linkedin.com/in/mario-torres-toiram" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/mario89torres" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/mario89torres/conversational-cv-agent" target="_blank" rel="noopener">How this agent works</a>
+      <a class="ext" href="https://www.linkedin.com/in/mario-torres-toiram" target="_top" rel="noopener">LinkedIn</a>
+      <a class="ext" href="https://github.com/mario89torres" target="_top" rel="noopener">GitHub</a>
+      <a class="ext" href="https://github.com/mario89torres/conversational-cv-agent" target="_top" rel="noopener">How this agent works</a>
     </div>
+    <div id="linkhelp" style="display:none;margin-top:8px;font-size:13px;color:#ffd38a;user-select:all"></div>
   </div>
 </header>
 
@@ -159,6 +160,24 @@
       send.disabled = false; q.disabled = false; q.focus();
     }
   }
+
+  // External links: on huggingface.co the app runs inside a sandboxed iframe that may block
+  // target="_blank". Try a new tab first; if the sandbox blocks it, leave the iframe and open
+  // the link in the whole browser tab.
+  document.querySelectorAll("a.ext").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const url = a.href;
+    let win = null;
+    try { win = window.open(url, "_blank"); } catch (_) {}   // "noopener" would make this return null
+    if (win) { try { win.opener = null; } catch (_) {} return; }
+    try { window.top.location.href = url; return; } catch (_) {}
+    // Both blocked by the sandbox: show the address instead of loading a site that refuses iframes.
+    const box = document.getElementById("linkhelp");
+    box.innerHTML = "";
+    box.append("Your browser blocked the link here. Open it directly: ");
+    const code = document.createElement("code"); code.textContent = url; box.append(code);
+    box.style.display = "block";
+  }));
 
   form.addEventListener("submit", e => { e.preventDefault(); const t = q.value; q.value = ""; ask(t); });
   q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
