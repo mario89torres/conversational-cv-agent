@@ -145,11 +145,12 @@
         "Git Worktrees",
         "CUSUM",
         "Monte Carlo"
-      ]
+      ],
+      "url": "https://github.com/mario89torres/ai-governance-harness-toolkit"
     },
     {
       "nombre": "Enterprise Financial RAG Agent",
-      "descripcion": "Investor-relations RAG agent over fictional quarterly reports: hybrid retrieval (Chroma dense + BM25, fused with RRF), period filters, an evidence guardrail that abstains when reports do not support the question, and a deterministic calculator tool. A 20-question evaluation runs in CI (15/15 answerable correct and 5/5 correct abstentions in BM25 mode).",
+      "descripcion": "Investor-relations RAG agent over fictional quarterly reports: hybrid retrieval (Chroma dense + BM25, fused with RRF), period filters, an evidence guardrail that abstains when reports do not support the question, and a deterministic calculator tool. A 20-question evaluation runs in CI: 15/15 answerable questions correct and 5/5 correct abstentions in BM25 mode; CI also reruns it with a real multilingual embedding model. Live demo on Hugging Face Spaces.",
       "rol": "Public Flagship Repository",
       "tecnologias": [
         "Python",
@@ -160,11 +161,13 @@
         "Gemini",
         "Streamlit",
         "Docker"
-      ]
+      ],
+      "url": "https://github.com/mario89torres/enterprise-financial-rag-agent",
+      "demo": "https://huggingface.co/spaces/toiram/meridian-financial-rag-agent"
     },
     {
       "nombre": "Conversational CV Agent (Open-Responses + A2A)",
-      "descripcion": "Production FastAPI microservice implementing Open-Responses /v1/responses, A2A agent discovery card, SSE streaming, rate limiting, and prompt-injection defenses.",
+      "descripcion": "This agent. A public chat for recruiters plus an Open Responses API (/v1/responses) with real token streaming from Gemini, an A2A agent card, prompt-injection defenses, per-IP and daily rate limits, and privacy contract tests. Answers only from this public CV.",
       "rol": "Public Flagship Repository",
       "tecnologias": [
         "FastAPI",
@@ -173,7 +176,8 @@
         "SSE",
         "Pytest",
         "Docker"
-      ]
+      ],
+      "url": "https://github.com/mario89torres/conversational-cv-agent"
     },
     {
       "nombre": "Agentic Docs-as-Code Compiler",
@@ -185,7 +189,8 @@
         "PyMuPDF",
         "Docs-as-Code",
         "CI/CD"
-      ]
+      ],
+      "url": "https://github.com/mario89torres/agentic-docs-as-code-compiler"
     },
     {
       "nombre": "Aula",
@@ -221,6 +226,22 @@
         "SheetJS",
         "Google Calendar",
         "Constraint Scheduling"
+      ]
+    },
+    {
+      "nombre": "pmbtc-quant",
+      "descripcion": "Research framework for Polymarket 15-minute Bitcoin Up/Down markets: live Chainlink, Binance and order-book data in SQLite, GBM and logistic probability models, and candle-level backtests with Bonferroni correction. Main finding: the directional signal (candle-level AUC 0.69, N=407) shows no edge distinguishable from chance after correction. Mario also found that his first market-making simulator could never lose money and replaced it with replays against the recorded order book.",
+      "rol": "Independent research project",
+      "url": "https://github.com/mario89torres/pmbtc-quant",
+      "tecnologias": [
+        "Node.js",
+        "Python",
+        "SQLite WAL",
+        "XGBoost",
+        "Logistic Regression",
+        "Statistics",
+        "Backtesting",
+        "Market Microstructure"
       ]
     }
   ],
@@ -317,5 +338,32 @@
       "titulo": "B.S. in Mechatronics Engineering (Cédula Profesional SEP 11416307)",
       "periodo": "Graduated July 2018"
     }
-  ]
+  ],
+  "idiomas": [
+    {
+      "idioma": "Spanish",
+      "nivel": "Native"
+    },
+    {
+      "idioma": "English",
+      "nivel": "C1 (TOEFL iBT 110/120)"
+    },
+    {
+      "idioma": "Japanese",
+      "nivel": "Basic"
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": "Emerging Technologies Research",
+      "emisor": "Mirai Innovation Lab, Osaka",
+      "id": "EMFUTECH-2020-01031"
+    },
+    {
+      "nombre": "Certified SOLIDWORKS Professional (CSWP)",
+      "emisor": "Dassault Systèmes"
+    }
+  ],
+  "mentoria": "Advised 15+ B.S. engineering theses in Control Systems and Instrumentation at UTVAM.",
+  "disponibilidad": "Based in Mexico City metro / Hidalgo, Mexico (GMT-6). Open to remote, hybrid or on-site roles as AI Systems Engineer, AI Agent Orchestrator or MLOps engineer."
 }

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask about Mario Alberto Torres Cruz — AI Systems Engineer</title>
+<meta name="description" content="Chat with an AI agent that answers questions about Mario Alberto Torres Cruz's experience, projects and skills, using only his public CV.">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #15202b; --muted: #5b6676; --line: #e2e6ec;
+    --accent: #0d6e66; --accent-soft: #e8f3f1; --user: #0f1b2b; --user-ink: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink);
+         display: flex; flex-direction: column; }
+  header { background: #0f1b2b; color: #e6ecf3; padding: 18px 20px; }
+  .wrap { max-width: 820px; margin: 0 auto; width: 100%; }
+  header h1 { font-size: 20px; margin: 0; color: #fff; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; font-size: 14px; color: #aab6c6; }
+  header .links { margin-top: 10px; font-size: 13px; }
+  header .links a { color: #5eead4; text-decoration: none; margin-right: 14px; }
+  header .links a:hover { text-decoration: underline; }
+  main { flex: 1; overflow-y: auto; padding: 20px; }
+  .msg { display: flex; margin: 0 0 14px; }
+  .msg.user { justify-content: flex-end; }
+  .bubble { max-width: 85%; padding: 11px 14px; border-radius: 12px; line-height: 1.5; font-size: 15px; white-space: pre-wrap; word-wrap: break-word; }
+  .assistant .bubble { background: var(--panel); border: 1px solid var(--line); border-top-left-radius: 4px; }
+  .user .bubble { background: var(--user); color: var(--user-ink); border-top-right-radius: 4px; }
+  .bubble.error { border-color: #f2c4c4; background: #fff5f5; color: #8a1f1f; }
+  .cursor::after { content: "▍"; color: var(--accent); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .intro { background: var(--accent-soft); border: 1px solid #cfe6e2; border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #23413d; margin-bottom: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  footer { border-top: 1px solid var(--line); background: var(--panel); padding: 12px 20px 14px; }
+  form { display: flex; gap: 8px; }
+  textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 15px; min-height: 46px; max-height: 140px; }
+  textarea:focus { outline: 2px solid #9fd6cf; border-color: var(--accent); }
+  button.send { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 0 18px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button.send:disabled { opacity: 0.5; cursor: default; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .note a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Ask about Mario Alberto Torres Cruz</h1>
+    <p>AI Systems Engineer · AI Agent Orchestrator — LLM applications, agentic RAG, real-time data, MLOps</p>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/mario-torres-toiram" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/mario89torres" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/mario89torres/conversational-cv-agent" target="_blank" rel="noopener">How this agent works</a>
+    </div>
+  </div>
+</header>
+
+<main id="scroll">
+  <div class="wrap" id="chat">
+    <div class="intro">
+      This agent answers questions about Mario's experience, projects, skills and education using <strong>only his public CV</strong>.
+      If something isn't in the CV, it says so instead of guessing. You can write in English or Spanish.
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip">What has he built with LLMs and RAG?</button>
+      <button class="chip">Has he led engineering teams?</button>
+      <button class="chip">What's his English level?</button>
+      <button class="chip">Tell me about his multi-agent work</button>
+      <button class="chip">¿Tiene experiencia en ventas técnicas?</button>
+      <button class="chip">What is his salary expectation?</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <form id="form">
+      <textarea id="q" rows="1" maxlength="1500" placeholder="Ask about his experience, projects or skills…" aria-label="Your question"></textarea>
+      <button class="send" id="send" type="submit">Send</button>
+    </form>
+    <div class="note">Answers are generated by an LLM from Mario's public CV and may contain mistakes; confirm anything important with him directly.
+      Conversations are not stored. API: <a href="/.well-known/agent-card.json">agent card</a> · <code>POST /v1/responses</code></div>
+  </div>
+</footer>
+
+<script>
+  const chat = document.getElementById("chat");
+  const scroller = document.getElementById("scroll");
+  const form = document.getElementById("form");
+  const q = document.getElementById("q");
+  const send = document.getElementById("send");
+  const history = [];   // [{role, content}] kept only in this browser tab
+  const MAX_TURNS = 16; // stays under the server's MAX_MESSAGES
+
+  function bubble(role, text) {
+    const row = document.createElement("div");
+    row.className = "msg " + role;
+    const b = document.createElement("div");
+    b.className = "bubble";
+    b.textContent = text;
+    row.appendChild(b);
+    chat.appendChild(row);
+    scroller.scrollTop = scroller.scrollHeight;
+    return b;
+  }
+
+  async function ask(text) {
+    text = text.trim();
+    if (!text) return;
+    document.getElementById("chips")?.remove();
+    bubble("user", text);
+    history.push({ role: "user", content: text });
+    while (history.length > MAX_TURNS) history.shift();
+    const out = bubble("assistant", "");
+    out.classList.add("cursor");
+    send.disabled = true; q.disabled = true;
+    let answer = "";
+    try {
+      const res = await fetch("/v1/responses", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ input: history.map(m => ({ type: "message", role: m.role, content: m.content })), stream: true })
+      });
+      if (!res.ok) {
+        let msg = "Something went wrong. Please try again.";
+        try { msg = (await res.json()).error.message || msg; } catch (_) {}
+        throw new Error(msg);
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        let cut;
+        while ((cut = buf.indexOf("\n\n")) !== -1) {
+          const block = buf.slice(0, cut); buf = buf.slice(cut + 2);
+          const line = block.split("\n").find(l => l.startsWith("data:"));
+          if (!line) continue;
+          const ev = JSON.parse(line.slice(5));
+          if (ev.type === "response.output_text.delta") {
+            answer += ev.delta; out.textContent = answer;
+            scroller.scrollTop = scroller.scrollHeight;
+          } else if (ev.type === "response.failed") {
+            throw new Error((ev.response && ev.response.error && ev.response.error.message) || "The model stopped responding. Please try again.");
+          }
+        }
+      }
+      history.push({ role: "assistant", content: answer });
+    } catch (err) {
+      history.pop();
+      out.classList.add("error");
+      out.textContent = err.message;
+    } finally {
+      out.classList.remove("cursor");
+      send.disabled = false; q.disabled = false; q.focus();
+    }
+  }
+
+  form.addEventListener("submit", e => { e.preventDefault(); const t = q.value; q.value = ""; ask(t); });
+  q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => ask(c.textContent)));
+</script>
+</body>
+</html>

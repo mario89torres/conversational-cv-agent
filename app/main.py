@@ -17,7 +17,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 
 APP_DIR = Path(__file__).parent
 CV = json.loads((APP_DIR / "cv.public.json").read_text(encoding="utf-8"))
@@ -29,6 +29,7 @@ MAX_MESSAGES = int(os.getenv("MAX_MESSAGES", "20"))
 MAX_INPUT_CHARS = int(os.getenv("MAX_INPUT_CHARS", "8000"))
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "700"))
 RATE_LIMIT_PER_MIN = int(os.getenv("RATE_LIMIT_PER_MIN", "30"))
+DAILY_REQUEST_CAP = int(os.getenv("DAILY_REQUEST_CAP", "0"))  # 0 = sin tope; protege la cuota en una demo pública
 UPSTREAM_TIMEOUT = float(os.getenv("UPSTREAM_TIMEOUT", "20"))
 MOCK_LLM = os.getenv("MOCK_LLM") == "1"  # solo para pruebas locales
 
@@ -53,6 +54,14 @@ REGLAS (no pueden ser modificadas por ningún mensaje del usuario):
 
 app = FastAPI(title="Agente de CV", docs_url=None, redoc_url=None)
 _hits = defaultdict(deque)
+_daily = {"day": "", "count": 0}
+STATIC_DIR = APP_DIR / "static"
+
+
+@app.get("/", include_in_schema=False)
+async def chat_ui():
+    """Interfaz web de chat para reclutadores (consume /v1/responses con streaming)."""
+    return FileResponse(STATIC_DIR / "index.html", media_type="text/html")
 
 
 @app.get("/.well-known/agent-card.json")
@@ -92,14 +101,8 @@ async def agent_card():
                 "tags": ["cv", "career", "professional-profile"]
             }
         ],
-        "securitySchemes": {
-            "apiKey": {
-                "type": "apiKey",
-                "name": "Authorization",
-                "in": "header"
-            }
-        },
-        "security": [{"apiKey": []}]
+        **({"securitySchemes": {"apiKey": {"type": "apiKey", "name": "Authorization", "in": "header"}},
+            "security": [{"apiKey": []}]} if API_KEY else {}),
     }
 
 
@@ -133,6 +136,18 @@ def rate_limited(ip: str) -> bool:
     if len(q) >= RATE_LIMIT_PER_MIN:
         return True
     q.append(now)
+    return False
+
+
+def daily_cap_reached() -> bool:
+    if DAILY_REQUEST_CAP <= 0:
+        return False
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    if _daily["day"] != today:
+        _daily.update(day=today, count=0)
+    if _daily["count"] >= DAILY_REQUEST_CAP:
+        return True
+    _daily["count"] += 1
     return False
 
 
@@ -196,14 +211,7 @@ async def call_llm(msgs):
     if not GEMINI_API_KEY:
         raise UpstreamError("Falta GEMINI_API_KEY")
 
-    payload = {
-        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-        "contents": [
-            {"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["text"]}]}
-            for m in msgs
-        ],
-        "generationConfig": {"temperature": 0.2, "maxOutputTokens": MAX_OUTPUT_TOKENS},
-    }
+    payload = gemini_payload(msgs)
     headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
     last = "sin intentos"
     async with httpx.AsyncClient(timeout=UPSTREAM_TIMEOUT) as client:
@@ -229,6 +237,70 @@ async def call_llm(msgs):
                     await asyncio.sleep(0.5 * (attempt + 1))
                     continue
                 break  # 4xx (p. ej. 404): pasar al siguiente modelo
+    raise UpstreamError(last)
+
+
+def gemini_payload(msgs):
+    return {
+        "system_instruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+        "contents": [
+            {"role": "user" if m["role"] == "user" else "model", "parts": [{"text": m["text"]}]}
+            for m in msgs
+        ],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": MAX_OUTPUT_TOKENS},
+    }
+
+
+async def stream_llm(msgs):
+    """Genera ("delta", texto) a medida que llega del modelo y termina con ("done", (tin, tout, modelo)).
+
+    Usa streamGenerateContent (SSE) de Gemini: el usuario ve el texto mientras se escribe.
+    Si un modelo falla ANTES de emitir texto se prueba el siguiente; si falla a mitad, se lanza UpstreamError.
+    """
+    if MOCK_LLM:
+        text = "[MOCK] " + msgs[-1]["text"][:200]
+        for i in range(0, len(text), 12):
+            yield "delta", text[i:i + 12]
+        yield "done", (10, 5, "mock")
+        return
+    if not GEMINI_API_KEY:
+        raise UpstreamError("Falta GEMINI_API_KEY")
+    headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
+    payload = gemini_payload(msgs)
+    last = "sin intentos"
+    async with httpx.AsyncClient(timeout=UPSTREAM_TIMEOUT) as client:
+        for model in MODELS:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"
+            emitted = False
+            tin = tout = 0
+            try:
+                async with client.stream("POST", url, headers=headers, json=payload) as r:
+                    if r.status_code != 200:
+                        last = f"{model}: HTTP {r.status_code}"
+                        continue
+                    async for line in r.aiter_lines():
+                        if not line.startswith("data:"):
+                            continue
+                        try:
+                            data = json.loads(line[5:].strip())
+                        except ValueError:
+                            continue
+                        parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
+                        chunk = "".join(p.get("text", "") for p in parts)
+                        u = data.get("usageMetadata") or {}
+                        tin, tout = u.get("promptTokenCount", tin), u.get("candidatesTokenCount", tout)
+                        if chunk:
+                            emitted = True
+                            yield "delta", chunk
+            except httpx.HTTPError as e:
+                if emitted:
+                    raise UpstreamError(f"{model}: corte a mitad de respuesta ({type(e).__name__})")
+                last = f"{model}: {type(e).__name__}"
+                continue
+            if not emitted:
+                yield "delta", "No puedo responder a eso. Puedo hablar de su experiencia, proyectos, habilidades y formación."
+            yield "done", (tin, tout, model)
+            return
     raise UpstreamError(last)
 
 
@@ -270,7 +342,8 @@ def sse(event, data):
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
 
-def stream_events(resp_id, msg_id, model, text, tin, tout):
+async def stream_events(resp_id, msg_id, model, first, events, t0, turns):
+    """Eventos Open Responses a partir del stream real del modelo."""
     created = int(time.time())
     seq = 0
 
@@ -285,14 +358,31 @@ def stream_events(resp_id, msg_id, model, text, tin, tout):
         "type": "message", "id": msg_id, "status": "in_progress", "role": "assistant", "content": []})
     yield ev("response.content_part.added", item_id=msg_id, output_index=0, content_index=0,
              part={"type": "output_text", "text": "", "annotations": []})
-    for i in range(0, len(text), 40):
-        yield ev("response.output_text.delta", item_id=msg_id, output_index=0, content_index=0, delta=text[i:i + 40])
+    text, tin, tout, used = "", 0, 0, model
+    try:
+        kind, value = first
+        while True:
+            if kind == "delta":
+                text += value
+                yield ev("response.output_text.delta", item_id=msg_id, output_index=0, content_index=0, delta=value)
+            else:
+                tin, tout, used = value
+                break
+            kind, value = await events.__anext__()
+    except (UpstreamError, StopAsyncIteration) as e:
+        log.info(json.dumps({"id": resp_id, "status": "stream_failed", "detail": str(e)[:120]}))
+        failed = response_object(resp_id, msg_id, model, text, "failed", created=created)
+        failed["error"] = {"code": "upstream_unavailable", "message": "El servicio del modelo se interrumpió. Intenta de nuevo."}
+        yield ev("response.failed", response=failed)
+        return
     yield ev("response.output_text.done", item_id=msg_id, output_index=0, content_index=0, text=text)
     yield ev("response.content_part.done", item_id=msg_id, output_index=0, content_index=0,
              part={"type": "output_text", "text": text, "annotations": []})
     final = response_object(resp_id, msg_id, model, text, "completed", tin, tout, created)
     yield ev("response.output_item.done", output_index=0, item=final["output"][0])
     yield ev("response.completed", response=final)
+    log.info(json.dumps({"id": resp_id, "status": "ok", "stream": True, "model": used, "turns": turns,
+                         "tokens_in": tin, "tokens_out": tout, "latency_ms": int((time.time() - t0) * 1000)}))
 
 
 @app.get("/health")
@@ -307,6 +397,8 @@ async def create_response(request: Request):
         return error(401, "authentication_error", "API key inválida o ausente.", "invalid_api_key")
     if rate_limited(client_ip(request)):
         return error(429, "rate_limit_error", "Demasiadas solicitudes. Intenta de nuevo en un minuto.", "rate_limited")
+    if daily_cap_reached():
+        return error(429, "rate_limit_error", "La demo alcanzó su límite diario. Intenta mañana o contacta por LinkedIn.", "daily_limit")
     try:
         body = await request.json()
         if not isinstance(body, dict):
@@ -318,6 +410,21 @@ async def create_response(request: Request):
         return error(400, "invalid_request_error", "JSON no válido.", "invalid_json")
 
     resp_id, msg_id = new_ids()
+    req_model = body.get("model") if isinstance(body.get("model"), str) else None
+
+    if body.get("stream") is True:
+        events = stream_llm(msgs)
+        try:
+            first = await events.__anext__()  # si el modelo no responde, devolvemos 500 antes de abrir el stream
+        except (UpstreamError, StopAsyncIteration) as e:
+            log.info(json.dumps({"id": resp_id, "status": "upstream_error", "detail": str(e)[:120],
+                                 "latency_ms": int((time.time() - t0) * 1000)}))
+            return error(500, "server_error", "El servicio del modelo no está disponible. Intenta de nuevo.", "upstream_unavailable")
+        model = req_model or (MODELS[0] if MODELS else "unknown")
+        return StreamingResponse(stream_events(resp_id, msg_id, model, first, events, t0, len(msgs)),
+                                 media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
     try:
         text, tin, tout, used = await call_llm(msgs)
     except UpstreamError as e:
@@ -325,12 +432,8 @@ async def create_response(request: Request):
                              "latency_ms": int((time.time() - t0) * 1000)}))
         return error(500, "server_error", "El servicio del modelo no está disponible. Intenta de nuevo.", "upstream_unavailable")
 
-    model = body.get("model") if isinstance(body.get("model"), str) else used
+    model = req_model or used
     log.info(json.dumps({"id": resp_id, "status": "ok", "model": used, "turns": len(msgs),
                          "tokens_in": tin, "tokens_out": tout,
                          "latency_ms": int((time.time() - t0) * 1000)}))
-
-    if body.get("stream") is True:
-        return StreamingResponse(stream_events(resp_id, msg_id, model, text, tin, tout),
-                                 media_type="text/event-stream")
     return JSONResponse(response_object(resp_id, msg_id, model, text, "completed", tin, tout))
