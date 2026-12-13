@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "nota": "Fictional example profile for the conversational-cv-agent template.",
+  "nombre": "Alex Rivera",
+  "titulo_profesional": "Backend Engineer | Python, APIs & Cloud",
+  "resumen": "Backend engineer with 6 years of experience building APIs and data services in Python. Has led a team of 4 engineers and cares about testing, observability and clear documentation.",
+  "contacto_publico": {
+    "linkedin": "https://www.linkedin.com/in/example",
+    "github": "https://github.com/example"
+  },
+  "preguntas_sugeridas": [
+    "What has Alex built with Python?",
+    "Has Alex led a team?",
+    "Which cloud platforms does Alex know?",
+    "¿Qué idiomas habla?",
+    "What is Alex's salary expectation?"
+  ],
+  "experiencia": [
+    {
+      "organizacion": "Example Logistics",
+      "puesto": "Senior Backend Engineer",
+      "periodo": "2022 - Present",
+      "descripcion": "Owns the shipment-tracking API used by web and mobile clients.",
+      "logros": [
+        "Cut p95 latency of the tracking API from 900 ms to 180 ms by adding caching and query indexes.",
+        "Led a team of 4 engineers through a migration from a monolith to 3 services without downtime."
+      ],
+      "tecnologias": ["Python", "FastAPI", "PostgreSQL", "Redis", "AWS", "Docker"]
+    },
+    {
+      "organizacion": "Sample Fintech",
+      "puesto": "Backend Engineer",
+      "periodo": "2019 - 2022",
+      "descripcion": "Built payment reconciliation services.",
+      "logros": [
+        "Automated daily reconciliation, replacing about 10 hours a week of manual spreadsheet work."
+      ],
+      "tecnologias": ["Python", "Django", "Celery", "GCP"]
+    }
+  ],
+  "proyectos": [
+    {
+      "nombre": "Open-source rate limiter",
+      "descripcion": "Small Python library for sliding-window rate limiting with Redis.",
+      "rol": "Author",
+      "tecnologias": ["Python", "Redis"],
+      "url": "https://github.com/example/rate-limiter"
+    }
+  ],
+  "publicaciones": [],
+  "habilidades": {
+    "tecnicas": ["Python", "FastAPI", "Django", "PostgreSQL", "Redis", "Docker", "AWS", "GCP", "CI/CD"],
+    "blandas": ["Mentoring", "Technical writing"]
+  },
+  "formacion": [
+    {
+      "institucion": "Example University",
+      "titulo": "B.S. Computer Science",
+      "periodo": "2015 - 2019"
+    }
+  ],
+  "idiomas": [
+    { "idioma": "Spanish", "nivel": "Native" },
+    { "idioma": "English", "nivel": "C1" }
+  ],
+  "certificaciones": [],
+  "disponibilidad": "Open to remote backend roles."
+}
