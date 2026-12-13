@@ -9,6 +9,14 @@
     "github": "https://github.com/mario89torres",
     "sitio_web": "https://github.com/mario89torres"
   },
+  "preguntas_sugeridas": [
+    "What has he built with LLMs and RAG?",
+    "Has he led engineering teams?",
+    "What's his English level?",
+    "Tell me about his multi-agent work",
+    "¿Tiene experiencia en ventas técnicas?",
+    "What is his salary expectation?"
+  ],
   "experiencia": [
     {
       "organizacion": "Momio Justo Lab",
